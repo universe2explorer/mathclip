@@ -1,0 +1,3 @@
+<!DOCTYPE html><html><body style="font-family:system-ui;width:320px;padding:12px"><h3>MathClip 笔记本</h3><div id="list">加载中…</div><script>
+chrome.storage.local.get('clips').then(({clips=[]})=>{document.getElementById('list').innerHTML = clips.length? clips.map(c=>`<div style="border-bottom:1px solid #ddd;padding:6px 0"><code>${c.tex.replace(/</g,'&lt;')}</code><br><small>${new Date(c.at).toLocaleString()}</small></div>`).join('') : '还没有剪藏。去 arXiv 点一个公式试试。';});
+</script></body></html>
